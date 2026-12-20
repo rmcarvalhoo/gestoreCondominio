@@ -1,3 +1,5 @@
+export const instant = false
+
 import { redirect, notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
