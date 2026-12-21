@@ -30,8 +30,8 @@ export const config = {
      * - _next/image   (image optimization)
      * - favicon.ico
      * - api routes (they handle their own auth)
-     * - icons/ (static public assets)
+     * - icons/ and logo.jpeg (static public assets)
      */
-    '/((?!_next/static|_next/image|favicon.ico|api/|icons/).*)',
+    '/((?!_next/static|_next/image|favicon.ico|api/|icons/|logo\.jpeg).*)',
   ],
 }

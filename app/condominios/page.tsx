@@ -14,7 +14,6 @@ async function fetchCondominios(token: string): Promise<CondominiosResponse> {
       Accept: 'application/json',
       Authorization: `Bearer ${token}`,
     },
-    // Always fetch fresh data on each request
     cache: 'no-store',
   })
 
@@ -41,38 +40,28 @@ export default async function CondominiosPage() {
   const { user, condominios } = data
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#f8f7f4]">
       {/* Top bar */}
-      <header className="bg-white border-b border-slate-200 shadow-sm">
+      <header className="bg-[#0d1f3c] border-b border-[#0d1f3c] shadow-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex items-center justify-center w-9 h-9 rounded-full bg-indigo-600">
-              <svg
-                className="w-5 h-5 text-white"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M3 9.75L12 3l9 6.75V21a.75.75 0 01-.75.75H3.75A.75.75 0 013 21V9.75z"
-                />
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 21V12h6v9" />
-              </svg>
-            </div>
-            <span className="font-bold text-slate-800 text-lg">Gestore Condomínio</span>
+            <Image
+              src="/logo.jpeg"
+              alt="Gestorê Condomínio"
+              width={130}
+              height={46}
+              className="object-contain rounded"
+            />
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="text-sm text-slate-600 hidden sm:block">
-              Olá, <span className="font-medium">{user.name}</span>
+            <span className="text-sm text-white/70 hidden sm:block">
+              Olá, <span className="font-medium text-white">{user.name}</span>
             </span>
             <form action={logoutAction}>
               <button
                 type="submit"
-                className="text-sm text-slate-500 hover:text-red-600 hover:underline transition"
+                className="text-sm text-white/60 hover:text-[#c9a84c] hover:underline transition"
               >
                 Sair
               </button>
@@ -84,7 +73,7 @@ export default async function CondominiosPage() {
       {/* Content */}
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
         <div className="mb-8">
-          <h1 className="text-2xl font-bold text-slate-800">Seus Condomínios</h1>
+          <h1 className="text-2xl font-bold text-[#0d1f3c]">Seus Condomínios</h1>
           <p className="text-sm text-slate-500 mt-1">
             {condominios.length === 0
               ? 'Nenhum condomínio vinculado à sua conta.'
@@ -110,7 +99,7 @@ function CondominioCard({ condominio }: { condominio: Condominio }) {
   return (
     <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
       {/* Image */}
-      <div className="relative h-44 bg-indigo-50">
+      <div className="relative h-44 bg-[#0d1f3c]/10">
         <Image
           src={`https://picsum.photos/seed/${condominio.id}/600/400`}
           alt={`Foto de ${condominio.nomeFantasia}`}
@@ -132,7 +121,7 @@ function CondominioCard({ condominio }: { condominio: Condominio }) {
 
       {/* Body */}
       <div className="p-5 flex flex-col flex-1">
-        <h2 className="font-bold text-slate-800 text-base leading-tight mb-1">
+        <h2 className="font-bold text-[#0d1f3c] text-base leading-tight mb-1">
           {condominio.nomeFantasia}
         </h2>
         <p className="text-xs text-slate-500 mb-1">
@@ -146,7 +135,7 @@ function CondominioCard({ condominio }: { condominio: Condominio }) {
         <div className="mt-auto">
           <Link
             href={`/condominios/${condominio.id}`}
-            className="block w-full text-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 transition"
+            className="block w-full text-center rounded-lg bg-[#c9a84c] px-4 py-2 text-sm font-semibold text-[#0d1f3c] hover:bg-[#dfc06a] focus:outline-none focus:ring-2 focus:ring-[#c9a84c] focus:ring-offset-2 transition"
           >
             Acessar
           </Link>
@@ -159,9 +148,9 @@ function CondominioCard({ condominio }: { condominio: Condominio }) {
 function EmptyState() {
   return (
     <div className="flex flex-col items-center justify-center py-20 text-center">
-      <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center mb-4">
+      <div className="w-16 h-16 rounded-full bg-[#0d1f3c]/10 flex items-center justify-center mb-4">
         <svg
-          className="w-8 h-8 text-slate-400"
+          className="w-8 h-8 text-[#c9a84c]"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -174,7 +163,7 @@ function EmptyState() {
           />
         </svg>
       </div>
-      <h2 className="text-lg font-semibold text-slate-700">Nenhum condomínio</h2>
+      <h2 className="text-lg font-semibold text-[#0d1f3c]">Nenhum condomínio</h2>
       <p className="text-sm text-slate-500 mt-1 max-w-xs">
         Sua conta ainda não possui condomínios vinculados. Entre em contato com o administrador.
       </p>

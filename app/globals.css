@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8f7f4;
+  --foreground: #0d1f3c;
+
+  /* Paleta Gestorê */
+  --brand-navy:       #0d1f3c;
+  --brand-navy-light: #132b52;
+  --brand-gold:       #c9a84c;
+  --brand-gold-light: #dfc06a;
+  --brand-gold-dark:  #a8882e;
 }
 
 @theme inline {
@@ -10,13 +17,13 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* disponibiliza as cores via Tailwind: bg-brand-navy, text-brand-gold, etc. */
+  --color-brand-navy:       var(--brand-navy);
+  --color-brand-navy-light: var(--brand-navy-light);
+  --color-brand-gold:       var(--brand-gold);
+  --color-brand-gold-light: var(--brand-gold-light);
+  --color-brand-gold-dark:  var(--brand-gold-dark);
 }
 
 body {
