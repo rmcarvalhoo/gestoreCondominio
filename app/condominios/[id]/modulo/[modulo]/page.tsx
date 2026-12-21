@@ -7,9 +7,10 @@ import { getToken } from '@/lib/session'
 import { logoutAction } from '@/app/actions/auth'
 import type { CondominiosResponse, Condominio } from '@/lib/types'
 import { withBase } from '@/lib/base-path'
+import { apiFetch } from '@/lib/api'
 
 async function fetchCondominios(token: string): Promise<CondominiosResponse> {
-  const res = await fetch('http://localhost:3000/api/me/condominios', {
+  const res = await apiFetch('/api/me/condominios', {
     headers: {
       'Content-Type': 'application/json',
       Accept: 'application/json',
