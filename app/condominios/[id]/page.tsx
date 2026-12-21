@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { getToken } from '@/lib/session'
 import { logoutAction } from '@/app/actions/auth'
 import type { CondominiosResponse, Condominio } from '@/lib/types'
+import { withBase } from '@/lib/base-path'
 
 async function fetchCondominios(token: string): Promise<CondominiosResponse> {
   const res = await fetch('http://localhost:3000/api/me/condominios', {
@@ -22,15 +23,15 @@ async function fetchCondominios(token: string): Promise<CondominiosResponse> {
 }
 
 const MODULOS = [
-  { slug: 'area-condominio',        label: 'Área do Condomínio',      icon: '/icons/icon-0-area-condominio.jpeg' },
-  { slug: 'livro-ocorrencia',       label: 'Livro de Ocorrência',     icon: '/icons/icon-1-livro-ocorrencia.jpeg' },
-  { slug: 'encomendas',             label: 'Encomendas',              icon: '/icons/icon-2-encomendas.jpeg' },
-  { slug: 'vaga-garagem',           label: 'Vaga de Garagem',         icon: '/icons/icon-3-vaga-garagem.jpeg' },
-  { slug: 'implantacao',            label: 'Implantação',             icon: '/icons/icon-4-implantacao.jpeg' },
-  { slug: 'fornecedores',           label: 'Fornecedores',            icon: '/icons/icon-5-fornecedores.jpeg' },
-  { slug: 'ocorrencia-operacional', label: 'Ocorrência Operacional',  icon: '/icons/icon-6-ocorrencia-operacional.jpeg' },
-  { slug: 'cadastro-moradores',     label: 'Cadastro de Moradores',   icon: '/icons/icon-7-cadastro-moradores.jpeg' },
-  { slug: 'cadastro-colaborador',   label: 'Cadastro de Colaborador', icon: '/icons/icon-8-cadastro-colaborador.jpeg' },
+  { slug: 'area-condominio',        label: 'Área do Condomínio',      icon: withBase('/icons/icon-0-area-condominio.jpeg') },
+  { slug: 'livro-ocorrencia',       label: 'Livro de Ocorrência',     icon: withBase('/icons/icon-1-livro-ocorrencia.jpeg') },
+  { slug: 'encomendas',             label: 'Encomendas',              icon: withBase('/icons/icon-2-encomendas.jpeg') },
+  { slug: 'vaga-garagem',           label: 'Vaga de Garagem',         icon: withBase('/icons/icon-3-vaga-garagem.jpeg') },
+  { slug: 'implantacao',            label: 'Implantação',             icon: withBase('/icons/icon-4-implantacao.jpeg') },
+  { slug: 'fornecedores',           label: 'Fornecedores',            icon: withBase('/icons/icon-5-fornecedores.jpeg') },
+  { slug: 'ocorrencia-operacional', label: 'Ocorrência Operacional',  icon: withBase('/icons/icon-6-ocorrencia-operacional.jpeg') },
+  { slug: 'cadastro-moradores',     label: 'Cadastro de Moradores',   icon: withBase('/icons/icon-7-cadastro-moradores.jpeg') },
+  { slug: 'cadastro-colaborador',   label: 'Cadastro de Colaborador', icon: withBase('/icons/icon-8-cadastro-colaborador.jpeg') },
 ]
 
 export default async function CondominioDetailPage({
@@ -60,7 +61,7 @@ export default async function CondominioDetailPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Image
-              src="/logo.jpeg"
+              src={withBase('/logo.jpeg')}
               alt="Gestorê Condomínio"
               width={130}
               height={46}

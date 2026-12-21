@@ -3,6 +3,13 @@ import type { NextRequest } from 'next/server'
 
 const PUBLIC_PATHS = ['/', '/esqueci-senha']
 
+function withPath(request: NextRequest, pathname: string) {
+  const url = request.nextUrl.clone() // preserva o basePath
+  url.pathname = pathname
+  url.search = ''
+  return url
+}
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
   const token = request.cookies.get('gc_token')?.value
@@ -11,12 +18,12 @@ export function proxy(request: NextRequest) {
 
   // Redirect authenticated users away from the login page
   if (token && pathname === '/') {
-    return NextResponse.redirect(new URL('/condominios', request.url))
+    return NextResponse.redirect(withPath(request, '/condominios'))
   }
 
   // Redirect unauthenticated users to login
   if (!token && !isPublic) {
-    return NextResponse.redirect(new URL('/', request.url))
+    return NextResponse.redirect(withPath(request, '/'))
   }
 
   return NextResponse.next()

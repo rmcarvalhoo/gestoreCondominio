@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { getToken } from '@/lib/session'
 import { logoutAction } from '@/app/actions/auth'
 import type { CondominiosResponse, Condominio } from '@/lib/types'
+import { withBase } from '@/lib/base-path'
 
 async function fetchCondominios(token: string): Promise<CondominiosResponse> {
   const res = await fetch('http://localhost:3000/api/me/condominios', {
@@ -46,7 +47,7 @@ export default async function CondominiosPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Image
-              src="/logo.jpeg"
+              src={withBase('/logo.jpeg')}
               alt="Gestorê Condomínio"
               width={130}
               height={46}

@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
+import { BASE_PATH } from "./lib/base-path";
 
 const nextConfig: NextConfig = {
+  basePath: BASE_PATH,
+  async redirects() {
+    return [
+      { source: "/", destination: BASE_PATH, basePath: false, permanent: false },
+    ];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -14,11 +21,11 @@ const nextConfig: NextConfig = {
   images: {
     localPatterns: [
       {
-        pathname: "/icons/**",
+        pathname: `${BASE_PATH}/icons/**`,
         search: "",
       },
       {
-        pathname: "/logo.jpeg",
+        pathname: `${BASE_PATH}/logo.jpeg`,
         search: "",
       },
     ],
