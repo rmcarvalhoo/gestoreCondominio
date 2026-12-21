@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import { withBase } from '@/lib/base-path'
 
 export default function EsqueciSenhaPage() {
   return (
@@ -7,7 +8,7 @@ export default function EsqueciSenhaPage() {
       <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 text-center">
         <div className="flex justify-center mb-4">
           <Image
-            src="/logo.jpeg"
+            src={withBase('/logo.jpeg')}
             alt="Gestorê Condomínio"
             width={180}
             height={65}

@@ -4,6 +4,7 @@ import { useActionState } from 'react'
 import { loginAction, type LoginState } from '@/app/actions/auth'
 import Image from 'next/image'
 import Link from 'next/link'
+import { withBase } from '@/lib/base-path'
 
 const initialState: LoginState = {}
 
@@ -17,7 +18,7 @@ export default function LoginPage() {
         <div className="mb-8 text-center">
           <div className="flex justify-center mb-4">
             <Image
-              src="/logo.jpeg"
+              src={withBase('/logo.jpeg')}
               alt="Gestorê Condomínio"
               width={220}
               height={80}
