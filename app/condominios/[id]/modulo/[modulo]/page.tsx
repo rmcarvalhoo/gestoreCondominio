@@ -1,3 +1,5 @@
+export const instant = false
+
 import { redirect, notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -55,37 +57,27 @@ export default async function ModuloPage({
   if (!modulo) notFound()
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#f8f7f4]">
       {/* Top bar */}
-      <header className="bg-white border-b border-slate-200 shadow-sm">
+      <header className="bg-[#0d1f3c] shadow-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex items-center justify-center w-9 h-9 rounded-full bg-indigo-600">
-              <svg
-                className="w-5 h-5 text-white"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M3 9.75L12 3l9 6.75V21a.75.75 0 01-.75.75H3.75A.75.75 0 013 21V9.75z"
-                />
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 21V12h6v9" />
-              </svg>
-            </div>
-            <span className="font-bold text-slate-800 text-lg">Gestore Condomínio</span>
+            <Image
+              src="/logo.jpeg"
+              alt="Gestorê Condomínio"
+              width={130}
+              height={46}
+              className="object-contain rounded"
+            />
           </div>
           <div className="flex items-center gap-4">
-            <span className="text-sm text-slate-600 hidden sm:block">
-              <span className="font-medium">{data.user.name}</span>
+            <span className="text-sm text-white/70 hidden sm:block">
+              <span className="font-medium text-white">{data.user.name}</span>
             </span>
             <form action={logoutAction}>
               <button
                 type="submit"
-                className="text-sm text-slate-500 hover:text-red-600 hover:underline transition"
+                className="text-sm text-white/60 hover:text-[#c9a84c] hover:underline transition"
               >
                 Sair
               </button>
@@ -98,15 +90,9 @@ export default async function ModuloPage({
         {/* Back link */}
         <Link
           href={`/condominios/${id}`}
-          className="inline-flex items-center gap-1 text-sm text-indigo-600 hover:text-indigo-700 hover:underline mb-6"
+          className="inline-flex items-center gap-1 text-sm text-[#c9a84c] hover:text-[#a8882e] hover:underline mb-6"
         >
-          <svg
-            className="w-4 h-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2}
-          >
+          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
           </svg>
           Voltar ao condomínio
@@ -115,7 +101,7 @@ export default async function ModuloPage({
         {/* Card */}
         <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
           {/* Condominio hero image */}
-          <div className="relative h-48 sm:h-64 bg-indigo-50">
+          <div className="relative h-48 sm:h-64 bg-[#0d1f3c]/10">
             <Image
               src={`https://picsum.photos/seed/${condominio.id}/1200/600`}
               alt={`Foto de ${condominio.nomeFantasia}`}
@@ -124,7 +110,7 @@ export default async function ModuloPage({
               priority
               sizes="(max-width: 768px) 100vw, 768px"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0d1f3c]/70 to-transparent" />
             <div className="absolute bottom-0 left-0 p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-white/70 mb-1">
                 Condomínio
@@ -150,10 +136,10 @@ export default async function ModuloPage({
 
             {/* Module title */}
             <div className="text-center">
-              <p className="text-xs text-slate-400 uppercase tracking-widest mb-1">
+              <p className="text-xs text-[#c9a84c] uppercase tracking-widest mb-1 font-semibold">
                 {modulo.index} — Módulo
               </p>
-              <h1 className="text-2xl font-bold text-slate-800">{modulo.label}</h1>
+              <h1 className="text-2xl font-bold text-[#0d1f3c]">{modulo.label}</h1>
               <p className="text-sm text-slate-500 mt-2">
                 {condominio.nomeFantasia}
               </p>

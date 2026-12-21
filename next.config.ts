@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
         pathname: "/icons/**",
         search: "",
       },
+      {
+        pathname: "/logo.jpeg",
+        search: "",
+      },
     ],
     remotePatterns: [
       {
