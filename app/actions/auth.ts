@@ -3,6 +3,7 @@
 import { redirect } from 'next/navigation'
 import { setToken, clearToken } from '@/lib/session'
 import type { TokenResponse } from '@/lib/types'
+import { apiFetch } from '@/lib/api'
 
 export interface LoginState {
   error?: string
@@ -22,7 +23,7 @@ export async function loginAction(
   // 1. Authenticate and get token
   let tokenData: TokenResponse
   try {
-    const res = await fetch('http://localhost:3000/api/token', {
+    const res = await apiFetch('/api/token', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }),
@@ -39,7 +40,7 @@ export async function loginAction(
 
   // 2. Fetch condominiums to confirm the token works
   try {
-    const meRes = await fetch('http://localhost:3000/api/me/condominios', {
+    const meRes = await apiFetch('/api/me/condominios', {
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
