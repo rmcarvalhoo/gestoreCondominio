@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
       { source: "/", destination: BASE_PATH, basePath: false, permanent: false },
     ];
   },
+  // upload da foto do colaborador (até 2 MB) passa pela Server Action
+  experimental: {
+    serverActions: { bodySizeLimit: "3mb" },
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
